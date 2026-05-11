@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>HR Pipeline — Top 5</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0b0b10;--surface:#111118;--border:#1e1e2e;--accent:#c8f050;--text:#e8e8f0;--muted:#5a5a7a;--gold:#ffd700;--silver:#c0c0c0;--bronze:#cd7f32}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;min-height:100vh;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(200,240,80,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(200,240,80,0.025) 1px,transparent 1px);background-size:40px 40px;pointer-events:none;z-index:0}
+.app{display:flex;height:100vh;position:relative;z-index:1;overflow:hidden}
+.left{width:420px;min-width:320px;display:flex;flex-direction:column;border-right:1px solid var(--border);overflow-y:auto;flex-shrink:0}
+.right{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.lheader{padding:32px 28px 20px;border-bottom:1px solid var(--border);flex-shrink:0}
+.tag{display:inline-block;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:3px 8px;border-radius:2px;margin-bottom:12px}
+h1{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;line-height:1}
+h1 span{color:var(--accent)}
+.sub{margin-top:6px;font-size:11px;color:var(--muted)}
+.list{flex:1}
+.card{display:grid;grid-template-columns:56px 1fr 60px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border);cursor:pointer;transition:background 0.15s;opacity:0;transform:translateY(12px);animation:up 0.4s ease forwards}
+.card:hover{background:#16161f}
+.card.active{background:#1a1a28;border-left:3px solid var(--accent)}
+.card:nth-child(1){animation-delay:0.05s}.card:nth-child(2){animation-delay:0.10s}.card:nth-child(3){animation-delay:0.15s}.card:nth-child(4){animation-delay:0.20s}.card:nth-child(5){animation-delay:0.25s}
+.card[data-rank="1"].active{border-left-color:var(--gold)}
+.card[data-rank="2"].active{border-left-color:var(--silver)}
+.card[data-rank="3"].active{border-left-color:var(--bronze)}
+.rank-badge{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:4px;font-family:'Syne',sans-serif;font-weight:800;font-size:16px;border:1px solid var(--border);background:var(--bg);color:var(--muted);flex-shrink:0}
+.card[data-rank="1"] .rank-badge{color:var(--gold);border-color:rgba(255,215,0,0.3);background:rgba(255,215,0,0.06)}
+.card[data-rank="2"] .rank-badge{color:var(--silver);border-color:rgba(192,192,192,0.3);background:rgba(192,192,192,0.06)}
+.card[data-rank="3"] .rank-badge{color:var(--bronze);border-color:rgba(205,127,50,0.3);background:rgba(205,127,50,0.06)}
+.card-info{padding:0 12px;min-width:0}
+.cname{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.csub{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cscore{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--accent);text-align:right}
+.card[data-rank="1"] .cscore{color:var(--gold)}
+.card[data-rank="2"] .cscore{color:var(--silver)}
+.card[data-rank="3"] .cscore{color:var(--bronze)}
+.empty-state{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:13px;gap:12px}
+.arrow-hint{font-size:28px;opacity:0.3}
+.detail{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{padding:20px 28px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-name{font-family:'Syne',sans-serif;font-size:18px;font-weight:800}
+.topbar-score{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--accent)}
+.tabs{display:flex;border-bottom:1px solid var(--border);flex-shrink:0}
+.tab{padding:12px 24px;font-size:12px;font-family:'DM Mono',monospace;cursor:pointer;border:none;background:none;color:var(--muted);border-bottom:2px solid transparent;letter-spacing:0.05em}
+.tab.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+.cv-wrap{flex:1;overflow:hidden;background:#1a1a1a}
+.cv-wrap iframe{width:100%;height:100%;border:none}
+.cv-unsupported{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;color:var(--muted);font-size:13px}
+.dl-btn{background:none;border:1px solid var(--border);color:var(--accent);font-family:'DM Mono',monospace;font-size:12px;padding:8px 20px;border-radius:4px;cursor:pointer}
+.dl-btn:hover{background:rgba(200,240,80,0.08)}
+.notes-wrap{flex:1;display:flex;flex-direction:column;padding:24px 28px;gap:16px;overflow-y:auto}
+.notes-label{font-size:11px;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase}
+.notes-area{flex:1;min-height:200px;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px;font-family:'DM Mono',monospace;font-size:13px;color:var(--text);resize:none;outline:none;line-height:1.7}
+.notes-area:focus{border-color:rgba(200,240,80,0.4)}
+.notes-footer{display:flex;align-items:center;justify-content:space-between}
+.save-btn{background:var(--accent);border:none;color:#0b0b10;font-family:'DM Mono',monospace;font-size:12px;font-weight:500;padding:8px 20px;border-radius:4px;cursor:pointer}
+.save-btn:hover{opacity:0.85}
+.save-status{font-size:11px;color:var(--muted)}
+.save-status.ok{color:#6ee07a}
+.ai-wrap{padding:24px 28px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.ai-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 20px}
+.ai-card-label{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ai-card-val{font-size:13px;color:var(--text);line-height:1.6}
+.pill-green{display:inline-block;font-size:11px;padding:3px 10px;border-radius:3px;color:#6ee07a;border:1px solid rgba(110,224,122,0.25);background:rgba(110,224,122,0.06);margin-bottom:4px}
+.pill-red{display:inline-block;font-size:11px;padding:3px 10px;border-radius:3px;color:#e07a7a;border:1px solid rgba(224,122,122,0.25);background:rgba(224,122,122,0.06);margin-bottom:4px}
+.status{padding:60px;text-align:center;color:var(--muted);font-size:13px}
+.spinner{width:26px;height:26px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 12px}
+@keyframes up{to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="left">
+    <div class="lheader">
+      <div class="tag">HR Pipeline</div>
+      <h1>Top 5 <span>Namizəd</span></h1>
+      <p class="sub">Namizədə klik et — CV və qeydlər</p>
+    </div>
+    <div class="list" id="list">
+      <div class="status"><div class="spinner"></div>Yüklənir…</div>
+    </div>
+  </div>
+  <div class="right" id="right">
+    <div class="empty-state">
+      <div class="arrow-hint">←</div>
+      <span>Namizəd seç</span>
+    </div>
+  </div>
+</div>
+<script>
+let candidates=[],notes={},selected=null,activeTab='cv';
+async function init(){
+  try{
+    const[r1,r2]=await Promise.all([fetch('/api/top5'),fetch('/api/notes')]);
+    candidates=await r1.json();notes=await r2.json();renderList();
+  }catch(e){
+    document.getElementById('list').innerHTML='<div class="status" style="color:#e07a7a">Serverlə bağlantı yoxdur</div>';
+  }
+}
+function renderList(){
+  const medals=['🥇','🥈','🥉'];
+  document.getElementById('list').innerHTML=candidates.map((c,i)=>{
+    const rank=i+1,name=c.fileName.replace(/.[^.]+$/,''),hasNote=notes[c.fileName]&&notes[c.fileName].trim();
+    return `<div class="card${selected===c.fileName?' active':''}" data-rank="${rank}" onclick="select('${c.fileName}',${i})">
+      <div class="rank-badge">${rank<=3?medals[rank-1]:rank}</div>
+      <div class="card-info">
+        <div class="cname">${name}</div>
+        <div class="csub">${hasNote?'📝 Qeyd var':c.summary||'Klik et → ətraflı bax'}</div>
+      </div>
+      <div class="cscore">${c.score}</div>
+    </div>`;
+  }).join('');
+}
+function select(fileName,idx){selected=fileName;activeTab='cv';renderList();renderDetail(idx);}
+function renderDetail(idx){
+  const c=candidates[idx],name=c.fileName.replace(/.[^.]+$/,'');
+  document.getElementById('right').innerHTML=`
+    <div class="detail">
+      <div class="topbar">
+        <div class="topbar-name">${name}</div>
+        <div class="topbar-score">${c.score}<span style="font-size:13px;color:var(--muted)">/100</span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab${activeTab==='cv'?' active':''}" onclick="switchTab('cv',${idx})">CV</button>
+        <button class="tab${activeTab==='notes'?' active':''}" onclick="switchTab('notes',${idx})">Qeydlər</button>
+        <button class="tab${activeTab==='ai'?' active':''}" onclick="switchTab('ai',${idx})">AI Analiz</button>
+      </div>
+      <div id="tab-content" style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+        ${renderTab(c,idx)}
+      </div>
+    </div>`;
+}
+function renderTab(c,idx){
+  const ext=c.fileName.split('.').pop().toLowerCase();
+  if(activeTab==='cv'){
+    if(ext==='pdf')return `<div class="cv-wrap"><iframe src="/cv/${encodeURIComponent(c.fileName)}"></iframe></div>`;
+    return `<div class="cv-unsupported"><div style="font-size:40px">📄</div><div>${c.fileName}</div><div style="font-size:11px">Bu fayl formatı birbaşa göstərilə bilməz</div><a href="/cv/${encodeURIComponent(c.fileName)}" download="${c.fileName}"><button class="dl-btn">↓ CV-ni Yüklə</button></a></div>`;
+  }
+  if(activeTab==='notes'){
+    const note=notes[c.fileName]||'';
+    return `<div class="notes-wrap"><div class="notes-label">Namizəd haqqında qeydlər</div><textarea class="notes-area" id="note-area" placeholder="Bu namizəd haqqında qeydlər yazın...">${note}</textarea><div class="notes-footer"><span class="save-status" id="save-status"></span><button class="save-btn" onclick="saveNote('${c.fileName}',${idx})">Yadda saxla</button></div></div>`;
+  }
+  if(activeTab==='ai'){
+    return `<div class="ai-wrap">
+      <div class="ai-card"><div class="ai-card-label">Ümumi Qiymət</div><div style="font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--accent)">${c.score}<span style="font-size:16px;color:var(--muted)">/100</span></div></div>
+      <div class="ai-card"><div class="ai-card-label">Güclü Tərəflər</div><div class="ai-card-val">${(c.strengths||'—').split(',').map(s=>`<span class="pill-green">${s.trim()}</span>`).join(' ')}</div></div>
+      <div class="ai-card"><div class="ai-card-label">Zəif Tərəflər</div><div class="ai-card-val">${(c.weaknesses||'—').split(',').map(s=>`<span class="pill-red">${s.trim()}</span>`).join(' ')}</div></div>
+      <div class="ai-card"><div class="ai-card-label">AI Xülasəsi</div><div class="ai-card-val">${c.summary||'—'}</div></div>
+    </div>`;
+  }
+}
+function switchTab(tab,idx){activeTab=tab;renderDetail(idx);}
+async function saveNote(fileName,idx){
+  const text=document.getElementById('note-area').value;
+  notes[fileName]=text;renderList();
+  try{
+    await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(notes)});
+    const el=document.getElementById('save-status');
+    if(el){el.textContent='✓ Saxlanıldı';el.className='save-status ok';setTimeout(()=>{if(el)el.textContent='';},2000);}
+  }catch(e){const el=document.getElementById('save-status');if(el)el.textContent='Xəta!';}
+}
+init();
+</script>
+</body>
+</html>

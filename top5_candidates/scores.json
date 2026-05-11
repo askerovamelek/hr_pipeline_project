@@ -1,0 +1,79 @@
+[
+  {
+    "fileName": "CV_01_Əli_Məmmədov.pdf",
+    "score": 92,
+    "strengths": "Python, ML, Data Scientist təcrübəsi",
+    "weaknesses": "Maliyyə sahəsində təcrübənin az olması",
+    "summary": "Çox güclü namizəd, tələblərə uyğun gəlir"
+  },
+  {
+    "fileName": "CV_07_Tural_Hüseynov.pdf",
+    "score": 92,
+    "strengths": "Python, Riyaziyyat, Maliyyə modelləşdirmə, Kredit skor kart modelləri",
+    "weaknesses": "Məhdud ML təcrübəsi, Azərbaycan və ingilis dillərinin yaxşı səviyyədə bilməməsi təsdiqlənməyib",
+    "summary": "Çox güclü namizəd, iş təcrübəsi və bacarıqları iş elanının tələblərinə uyğun gəlir"
+  },
+  {
+    "fileName": "CV_04_Leyla_Quliyeva.pdf",
+    "score": 90,
+    "strengths": "Deep Learning, Python, TensorFlow",
+    "weaknesses": "Az bank sahəsi təcrübəsi",
+    "summary": "Güclü təlim və tədqiqat təcrübəsi olan namizəd, lakin bank sahəsində az təcrübəsi var"
+  },
+  {
+    "fileName": "MelekAskerovaResume.pdf",
+    "score": 90,
+    "strengths": "Python, ML, SQL, data analysis",
+    "weaknesses": "Məhdud iş təcrübəsi",
+    "summary": "Güclü namizəd, lakin iş təcrübəsi azdır"
+  },
+  {
+    "fileName": "CV_02_Nigar_Həsənova.pdf",
+    "score": 80,
+    "strengths": "Python, NLP, ML",
+    "weaknesses": "Maliyyə və bank məlumatları ilə iş təcrübəsinin olmaması",
+    "summary": "Güclü maşın öyrənməsi mühəndisi, lakin iş elanında tələb olunan maliyyə və bank məlumatları ilə iş təcrübəsinə sahib deyil"
+  },
+  {
+    "fileName": "CV_09_Fuad_Qasımov.pdf",
+    "score": 78,
+    "strengths": "MLOps, Kubernetes, Python",
+    "weaknesses": "Maliyyə və bank məlumatları ilə iş təcrübəsinin olmaması, Maşın öyrənməsi alqoritmləri üzrə təcrübənin az olması",
+    "summary": "Uyğun namizəd, lakin bəzi sahələrdə təcrübənin az olması var"
+  },
+  {
+    "fileName": "CV_03_Rauf_Əliyev.pdf",
+    "score": 70,
+    "strengths": "BI analizində təcrübə, SQL, Python",
+    "weaknesses": "Data Science sahəsində az təcrübə, ML alqoritmləri üzrə az bilik",
+    "summary": "Namizəd BI analizində təcrübəyə malikdir, lakin Data Science sahəsində təcrübəsi məhdududur. Təhsilini Maliyyə üzrə bitirmişdir, lakin Data Science sahəsində sertifikatı yoxdur. Python və SQL üzrə bilikləri var, lakin ML alqoritmləri üzrə bilikləri azdır."
+  },
+  {
+    "fileName": "CV_06_Sevinc_Babayeva.pdf",
+    "score": 70,
+    "strengths": "Python, Data Engineering, Cloud Platformalar (AWS, GCP)",
+    "weaknesses": "Məlumat elmləri və maşın öyrənməsi sahəsində az təcrübə, Maliyyə və bank məlumatları ilə iş təcrübəsinin olmaması",
+    "summary": "Güclü Texniki bacarıqlara sahib namizəd, lakin məlumat elmləri və maşın öyrənməsi sahəsində təcrübəsi azdır."
+  },
+  {
+    "fileName": "CV_10_Günel_Əhmədova.pdf",
+    "score": 60,
+    "strengths": "Statistik bilik, SAS, R, SPSS",
+    "weaknesses": "Azərbaycan və ingilis dillərini yaxşı səviyyədə bilmək, Python və maşın öyrənməsi alqoritmləri üzrə dərin bilik",
+    "summary": "Statistik sahəsində təcrübəsi olan, lakin Data Science üzrə zəiflikləri olan namizəd"
+  },
+  {
+    "fileName": "CV_08_Aytən_Rzayeva.pdf",
+    "score": 40,
+    "strengths": "Product Manager təcrübəsi, Agile metodologiyası",
+    "weaknesses": "Data Scientist sahəsində az təcrübə, maşın öyrənməsi alqoritmləri üzrə dərin bilik olmaması",
+    "summary": "Namizədın Data Scientist vəzifəsi üçün lazımi təcrübə və bilikləri qismən mövcuddur, lakin iş elanında göstərilən bəzi tələblərə uyğun gəlmir."
+  },
+  {
+    "fileName": "CV_05_Kamran_Nəsirov.pdf",
+    "score": 20,
+    "strengths": "",
+    "weaknesses": "Data Science və ML sahəsində təcrübə yoxdur, Python və SQL bilmədiyinə dair məlumat yoxdur",
+    "summary": "Təcrübəsi backend developer sahəsində olduğu üçün iş elanına cavab vermək üçün uyğun deyil"
+  }
+]
